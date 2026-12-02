@@ -1,5 +1,84 @@
 # Hacker Snooze
 
+### 🔗 Live site: **[rickrieger.github.io/hacker-snooze](https://rickrieger.github.io/hacker-snooze/)**
+
+A **Hacker News clone** from the **Code Immersives** bootcamp in New York City (**April 2021**). It was forked from the instructor's repo. It loads the current top 100 stories from the [Hacker News API](https://github.com/HackerNews/API) and shows each one's title, site, score, author and comment count. Click "N comments" to read a story's comments, and use the menu to switch between the **top**, **new**, **ask**, **show** and **jobs** lists. The instructor's original instructions are kept unchanged under [Original assignment](#original-assignment-from-the-instructor) below.
+
+## What it practices
+
+**An API that answers in two steps.** The list endpoint (`topstories.json`) returns only story **IDs**. Each story's details need a request of their own (`item/<id>.json`). So loading 100 stories takes 101 requests.
+
+**Waiting for many requests at once, in order.** Sending the requests one after another would be slow. Sending them all and showing each one as it arrives scrambles the ranking, because the answers come back in any order. `Promise.all` sends them all at once, waits for every answer, and keeps them in the order they were asked for:
+
+```js
+fetch(`${API}/topstories.json`)
+    .then((res) => res.json())
+    .then((ids) => Promise.all(ids.slice(0, 100).map(getItem)))   // 100 requests at once
+    .then((stories) => { /* stories[0] is still the #1 story */ });
+```
+
+**Showing HTML from somewhere else, safely.** Comment text arrives as HTML (`<p>`, `<a>`, `&#x27;` for an apostrophe). Putting it in with `innerText` shows those codes as text. Putting it in with `innerHTML` would trust whatever the text contains. So the page parses it with `DOMParser` and rebuilds it with only a short list of harmless tags, keeping links only if they start with `http://` or `https://`.
+
+**One page, several lists.** The five menu buttons all call the same `loadStories()` with a different list name (`topstories`, `askstories`, ...), so each new tab costs one line of HTML.
+
+## Run it
+
+It's a static page, so there's nothing to install: open `index.html` in a browser. It's published with **GitHub Pages** from the `master` branch.
+
+## Cleanup log
+
+### 2026-12-02
+
+My one commit was titled "this was difficult", and fair enough: the stories and comments loaded from the API, and I'd started on the comments stretch goal. When I looked again, it was missing several of the assignment's requirements, and the comments had some problems.
+
+**1. Stories now load right away, top 100, in rank order**
+
+*Why:* nothing loaded until you clicked the "new" link in the menu, which was wired up by its id, `dude`, and actually loaded the **top** stories. It then fetched **every** top story (about 500) and added each one whenever its request finished, so the list came out in random order. Now the top 100 load as soon as the page opens, all at once with `Promise.all`, numbered in rank order, with the site name after each title.
+
+Before:
+
+```js
+for (const id of data) {           // all ~500 ids
+    fetch(URL2)
+        .then(...)
+        .then((data) => {
+            parent.appendChild(div);   // whichever answer arrives first goes first
+        });
+}
+```
+
+**2. Broken links**
+
+*Why:* three links went to the wrong place.
+
+- **"Ask HN" titles.** These posts have no outside link, so their titles linked to `undefined`. They now link to their discussion page on Hacker News.
+- **Author names.** They linked to `#`, and now go to the author's Hacker News profile.
+- **The comment count.** It counted only the top-level replies (`kids.length`), so it now uses the story's total (`descendants`).
+
+I also skip deleted stories, and a failed request now says so on the page.
+
+**3. Comments**
+
+*Why:* every click on "N comments" fetched the comments and inserted them **again**, so they piled up, and in reverse order of arrival. The text also showed raw HTML codes like `&#x27;` and `<p>`. Now the button shows and hides the comments, fetches them only the first time, and keeps Hacker News's order. The text is shown as formatted text, cleaned as described above. At the end there's a link to read the replies on Hacker News.
+
+**4. Tabs that work, and no dead links**
+
+*Why:* the menu had seven links and a search box, but only one link did anything. It's now five buttons that each load their list: top, new, ask, show and jobs. "Ask" is the assignment's "Tab Layout" stretch goal; the other three work the same way. I removed the dead links and the search box.
+
+**5. Responsive, as required**
+
+*Why:* the assignment requires a mobile-friendly page with **at least one CSS media query**, and there wasn't one. On phones the story column now uses the full width, and the pixel-font title shrinks to fit. The stories also sat in their own fixed-height scroll box, with 100px of empty space at the top, and `body { width: 100vw }` made the page scroll sideways. Now the page scrolls normally, and the menu stays at the top.
+
+**6. Small fixes, and this README**
+
+*Why:* the page title was "Bootstrap 4 Search Bar Menu", copied from a template. It's now "Hacker Snooze". The logo has alt text and links home, and the menu button has a label. The script and stylesheet links have a version tag, so returning visitors don't get old files from their browser's cache. I checked it in a browser: 100 stories in the same order as the API, comments open and close without duplicating, every tab loads, and nothing scrolls sideways at 375px.
+
+---
+
+## Original assignment (from the instructor)
+
+### Hacker Snooze
+
 In this project, you'll be re-creating part of the website 
 [Hacker News](https://news.ycombinator.com/) using the Hacker News API.
 
