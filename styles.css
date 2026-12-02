@@ -43,7 +43,7 @@ button{
     width:100%;
     
 }
-#news{
+#news-column{
     overflow:scroll;
     height:100vh;
     width:80%;
@@ -61,4 +61,17 @@ button{
 }
 .comments{
     color:black;
+}
+.comment-area {
+    margin: 6px 0 12px 24px;
+    font-size: 0.95rem;
+}
+.comment {
+    border-left: 3px solid rgba(255, 98, 0, 0.6);
+    padding-left: 10px;
+    margin-bottom: 10px;
+}
+.comment-author {
+    font-weight: bold;
+    margin-bottom: 2px;
 }
