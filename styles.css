@@ -1,77 +1,135 @@
-body{
-    width:100vw;
-    height:100vh;
-    align-items:center;
-    justify-content:center;
-    align-content:center;
-    align-items:center;
-    
-}
-h2{
-    font-family: 'Press Start 2P', cursive;
-    padding-top:10px ;
-}
-.nav-link{
-    color:black
-}
-.navbar-custom{
-    background-color:rgba(255, 98, 0, 0.79);
-    padding:20px;
-    position:sticky;
-    
+body {
+    background-color: rgba(56, 255, 56, 0.733);
 }
 
-img{
-    width:40px;
-    height:40px;
-    margin:3px;
-    
+h2 {
+    font-family: 'Press Start 2P', cursive;
+    padding-top: 10px;
+    margin: 0;
 }
-.navbar-brand{
+
+.navbar-custom {
+    background-color: rgba(255, 98, 0, 0.79);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar-brand img {
+    width: 40px;
+    height: 40px;
+    margin: 3px;
+}
+
+.navbar-brand {
     background-color: white;
     padding-top: 0;
     padding-bottom: 0;
 }
 
-button{
-    background-color:gold;
+/* The tabs are buttons (they change the list, they don't go anywhere),
+   styled to look like the menu links they replaced */
+.tab {
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
 }
 
-#main{
-    background-color:rgba(56, 255, 56, 0.733);
-    height:100%;
-    width:100%;
-    
+.tab.active {
+    font-weight: bold;
+    text-decoration: underline;
 }
-#news-column{
-    overflow:scroll;
-    height:100vh;
-    width:80%;
-    padding-top:100px;
-    background-color:rgb(248, 248, 140);
+
+button {
+    background-color: gold;
 }
-.news-aTag{
-    color:black;
+
+#main {
+    width: 100%;
 }
-.newsTitle{
-    margin-top: 20px;
+
+/* The story column. It used to be its own 100vh-tall scroll box with
+   100px of empty space at the top; now the page itself scrolls. */
+#news-column {
+    width: 80%;
+    max-width: 900px;
+    min-height: 100vh;
+    padding: 20px 30px 40px;
+    background-color: rgb(248, 248, 140);
 }
-.authors{
-    color:black;
+
+.newsTitle {
+    margin: 18px 0 2px;
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
 }
-.comments{
-    color:black;
+
+.news-aTag,
+.authors {
+    color: black;
 }
+
+.site {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.details {
+    font-size: 0.9rem;
+}
+
+/* "N comments" is a button that shows and hides them; it's styled as a
+   link so it reads like the rest of the line */
+.comments.btn-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: black;
+    text-decoration: underline;
+    font-size: inherit;
+    vertical-align: baseline;
+}
+
 .comment-area {
     margin: 6px 0 12px 24px;
     font-size: 0.95rem;
 }
+
 .comment {
     border-left: 3px solid rgba(255, 98, 0, 0.6);
     padding-left: 10px;
     margin-bottom: 10px;
+    overflow-wrap: anywhere;
 }
+
+.comment pre {
+    white-space: pre-wrap;
+}
+
 .comment-author {
     font-weight: bold;
     margin-bottom: 2px;
+}
+
+/* Phones: the story column takes the full width, and the big pixel-font
+   title shrinks so it fits next to the logo */
+@media only screen and (max-width: 700px) {
+    #news-column {
+        width: 100%;
+        padding: 12px 16px 30px;
+    }
+
+    h2 {
+        font-size: 1rem;
+    }
+
+    .navbar-custom {
+        padding: 12px;
+    }
+
+    .comment-area {
+        margin-left: 10px;
+    }
 }

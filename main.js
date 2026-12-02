@@ -192,6 +192,25 @@ function safeHTML(html) {
 
 
 /******************
+ * TABS           *
+ ******************/
+
+// The menu's buttons switch lists (the "Tab Layout" stretch goal, plus
+// new, show and jobs, which work the same way). Each button's data-list
+// is the API list it loads.
+const tabs = document.querySelectorAll('.tab');
+for (const tab of tabs) {
+    tab.addEventListener('click', function () {
+        for (const other of tabs) {
+            other.classList.toggle('active', other === tab);
+            other.setAttribute('aria-pressed', String(other === tab));
+        }
+        loadStories(tab.dataset.list);
+    });
+}
+
+
+/******************
  * START          *
  ******************/
 
